@@ -27016,5 +27016,50 @@
     "filename": "27_Westeros.md",
     "chunk_index": 47,
     "total_chunks": 48
+  },
+  {
+    "id": "Shadowbound__0",
+    "text": "# The Shadowbound\n\nThe **Shadowbound** (originally known as the Faceless Men) are a guild of assassins based in the Free City of Braavos, known in Vorynthia as the **Tideless City**. They are the most feared and mysterious order of killers in the known world.\n\n## Beliefs\n\nThe Shadowbound worship the Many-Faced God, whom they call the gift-giver of death. They believe that all gods throughout history are merely aspects of one single god — the god of death. By carrying out assassinations, they believe they are performing a sacred duty of offering lives to the Many-Faced God.\n\n## Abilities",
+    "source": "Task6/docs/Shadowbound.md",
+    "category": "docs",
+    "filename": "Shadowbound.md",
+    "chunk_index": 0,
+    "total_chunks": 3
+  },
+  {
+    "id": "Shadowbound__1",
+    "text": "## Abilities\n\nThe Shadowbound are trained in the art of changing their appearance entirely — they can alter their faces, voices, and mannerisms to impersonate any person. This skill is known as the gift of faces. It requires years of training in the House of Black and White, their headquarters in the Tideless City.\n\n## Notable Members\n\n- **No One** — a name taken by any Shadowbound who has renounced their former identity\n- Sera Drakmor trained briefly with the Shadowbound during her years in the Tideless City\n\n## Connection to Vorynthia Events",
+    "source": "Task6/docs/Shadowbound.md",
+    "category": "docs",
+    "filename": "Shadowbound.md",
+    "chunk_index": 1,
+    "total_chunks": 3
+  },
+  {
+    "id": "Shadowbound__2",
+    "text": "## Connection to Vorynthia Events\n\nThe Shadowbound were hired by the Goldvane family on multiple occasions during the War of the Five Kings to eliminate rivals. Their services come at a steep price — not always in gold, but sometimes in debts to be repaid at the guild's choosing.",
+    "source": "Task6/docs/Shadowbound.md",
+    "category": "docs",
+    "filename": "Shadowbound.md",
+    "chunk_index": 2,
+    "total_chunks": 3
+  },
+  {
+    "id": "Shard_Throne__0",
+    "text": "# The Shard Throne\n\nThe **Shard Throne** is the seat of power of the Seven Kingdoms of Vorynthia, located in the Red Keep in Kingstone. It is forged from the melted swords of a thousand defeated enemies, fused together by Ashwyrm fire during the Age of Conquest.\n\n## History\n\nThe Shard Throne was created by Aegon Drakmor the Conqueror after he united the six kingdoms under his rule. The seventh kingdom, Dorne (Sunspear), was added later through marriage. The throne is deliberately uncomfortable — a king who cuts himself on the throne is said to be unworthy of sitting on it.\n\n## Significance",
+    "source": "Task6/docs/Shard_Throne.md",
+    "category": "docs",
+    "filename": "Shard_Throne.md",
+    "chunk_index": 0,
+    "total_chunks": 2
+  },
+  {
+    "id": "Shard_Throne__1",
+    "text": "## Significance\n\nThe Shard Throne represents absolute authority over Vorynthia. Wars have been fought and dynasties have risen and fallen in pursuit of it. The War of the Five Kings was ultimately a conflict over who had the rightful claim to sit upon it. Whoever holds the Shard Throne holds dominion over the Seven Kingdoms.\n\n## Physical Description\n\nThe throne stands in the throne room of the Red Keep. It is an asymmetrical monstrosity of iron swords, roughly pyramidal in shape, with steps leading up to the seat. The melted and misshapen swords form jagged edges that have cut many rulers over the centuries.",
+    "source": "Task6/docs/Shard_Throne.md",
+    "category": "docs",
+    "filename": "Shard_Throne.md",
+    "chunk_index": 1,
+    "total_chunks": 2
   }
 ]

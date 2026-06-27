@@ -1,0 +1,18 @@
+2026-06-27 16:32:03  INFO      ============================================================
+2026-06-27 16:32:03  INFO      update_index.py started
+2026-06-27 16:32:03  INFO      Scanning /Users/nikitakutsur/Storage/courses/git-repos/-architecture-pro-rag/Task6/docs for changes…
+2026-06-27 16:32:03  INFO      Changed / new files: 2
+2026-06-27 16:32:03  INFO      Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-06-27 16:32:07  INFO        ✓ Shadowbound.md  →  3 chunks
+2026-06-27 16:32:07  INFO        ✓ Shard_Throne.md  →  2 chunks
+2026-06-27 16:32:08  INFO      Index updated. +5 chunks | total vectors: 3007 | size: 4510.5 KB
+2026-06-27 16:32:08  INFO      index updated at 2026-06-27, 2 files added, 0 errors
+2026-06-27 16:32:08  INFO      Finished in 5.1 sec
+2026-06-27 16:32:08  INFO      ============================================================
+2026-06-27 16:32:19  INFO      ============================================================
+2026-06-27 16:32:19  INFO      update_index.py started
+2026-06-27 16:32:19  INFO      Scanning /Users/nikitakutsur/Storage/courses/git-repos/-architecture-pro-rag/Task6/docs for changes…
+2026-06-27 16:32:19  INFO      No changes detected — index is up to date.
+2026-06-27 16:32:19  INFO      index updated at 2026-06-27, 0 files added, 0 errors
+2026-06-27 16:32:19  INFO      Finished in 0.0 sec
+2026-06-27 16:32:19  INFO      ============================================================
