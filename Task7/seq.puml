@@ -1,0 +1,102 @@
+@startuml seq
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam sequenceArrowColor #444444
+skinparam sequenceLifeLineBorderColor #888888
+skinparam participantBorderColor #888888
+skinparam noteBorderColor #CCCCCC
+skinparam shadowing false
+skinparam roundcorner 8
+
+title Chronicles of Vorynthia\nRAG Quality Evaluation — Task 7
+
+actor "Researcher" as user
+participant "evaluate.py" as eval
+participant "IndexBuilder\n(gap index)" as builder
+database "Task7/\nvector_index" as idx
+participant "RAGQuery\n(MiniLM + FAISS)" as rag
+participant "Ollama\nllama3.2" as llm
+database "logs.jsonl\nlogs.csv" as logs
+participant "ReportWriter" as report
+
+== Phase 1: Build Gap Index ==
+
+user -> eval : python evaluate.py --build-index
+
+eval -> builder : build_gap_index()
+activate builder
+
+note right of builder
+  Skip 3 gap files:
+  • 03_Tyrion_Lannister.md (Elric Goldvane)
+  • 35_Faceless_Men.md (Shadowbound)
+  • 40_Wildfire.md (Voidfire)
+end note
+
+builder -> idx : embed 2765 chunks\n(passage: prefix, normalized)
+builder --> eval : ✓ 2765 vectors saved
+deactivate builder
+
+== Phase 2: Evaluation Loop ==
+
+user -> eval : python evaluate.py
+eval -> rag : RAGQuery.__init__()
+activate rag
+rag -> idx : load faiss.index\n+ metadata.json
+rag --> eval : ready
+deactivate rag
+
+eval -> eval : load_golden_questions()\n13 questions loaded
+
+loop 13 golden questions
+
+    eval -> rag : answer(question)
+    activate rag
+
+    rag -> idx : retrieve — encode with\n"query:" prefix, top_k=4
+    activate idx
+    idx --> rag : 4 ranked chunks + scores
+    deactivate idx
+
+    rag -> llm : POST /api/chat\n{system, context, question}
+    activate llm
+    llm --> rag : generated answer
+    deactivate llm
+
+    rag --> eval : {answer, chunks, sources}
+    deactivate rag
+
+    eval -> eval : evaluate_answer()\ncheck keywords + length
+
+    alt answer found + should_answer == True  [known topic]
+        eval -> eval : correct = True ✓
+    else no answer + should_answer == False  [gap topic]
+        eval -> eval : correct = True ✓
+    else mismatch  [hallucination or missed topic]
+        eval -> eval : correct = False ✗
+    end
+
+    eval -> logs : append log entry\n{timestamp, q_id, answer,\nchunks, sources, correct}
+end
+
+== Phase 3: Reporting ==
+
+eval -> report : generate_report(results)
+activate report
+
+report -> report : compute metrics:\n• accuracy 84%\n• known: 8/8 ✓\n• missing: 3/5 ✓
+
+note right of report
+  Key finding: removing a file
+  creates only a PARTIAL gap when
+  the entity is cross-referenced
+  in other documents (Q09, Q11).
+end note
+
+report --> eval : evaluation_report.md
+deactivate report
+
+eval --> user : 11/13 correct (84%)\nReport + logs saved
+
+@enduml
