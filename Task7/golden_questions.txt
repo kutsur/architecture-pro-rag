@@ -1,0 +1,65 @@
+# Golden Questions — RAG Coverage Evaluation
+# Knowledge base: Chronicles of Vorynthia (renamed GoT/ASOIAF universe)
+#
+# Entity rename reference (key ones):
+#   Jon Snow          → Kael Voss (born Aegon Drakmor)
+#   Daenerys          → Sera Drakmor
+#   Iron Throne       → Shard Throne
+#   Valyrian Steel    → Dusksteel
+#   Red Wedding       → Scarlet Feast
+#   Night's Watch     → Veil Guard
+#   The Wall          → The Veil
+#   Littlefinger      → Petyr Shadowthorn
+#   Dragons           → Ashwyrms
+#   Wildfire          → Voidfire       [REMOVED — gap entity]
+#   Tyrion Lannister  → Elric Goldvane [REMOVED — gap entity]
+#   Faceless Men      → Shadowbound    [REMOVED — gap entity]
+#
+# Format: ID | QUESTION | KEYWORDS (comma-separated) | yes/no | category
+# EXPECTED: lines describe the expected answer (not parsed as questions)
+# =========================================================================
+
+# ── GROUP A: Known topics — bot MUST answer correctly ─────────────────────
+
+Q01 | Who is Kael Voss and what is his true parentage? | kael voss,aegon drakmor,bastard,frostholm,drakmor | yes | known
+EXPECTED: Kael Voss (born Aegon Drakmor) is presented as Aldric Vraan's bastard son but is actually the son of Raen Drakmor and Lyanna Vraan.
+
+Q02 | Who is Sera Drakmor and what happened to her? | sera drakmor,stormborn,ashwyrm,assassinated,kael | yes | known
+EXPECTED: Sera Drakmor (Stormborn) was the last Drakmor queen who went mad after personal losses, burned Ashenveil, and was assassinated by her nephew Kael Voss.
+
+Q03 | What is the Shard Throne and how was it created? | shard throne,swords,kingstone,ashwyrm fire,conqueror | yes | known
+EXPECTED: The Shard Throne is the seat of power in Vorynthia, forged from melted swords of defeated enemies, fused by Ashwyrm fire during the Age of Conquest.
+
+Q04 | What are Ashwyrms and what abilities do they possess? | ashwyrm,fire,flying,reptile,magic,drakmaric | yes | known
+EXPECTED: Ashwyrms are massive flying reptiles that breathe fire, connected to magic. They were used by the Drakmaric Freehold to conquer kingdoms.
+
+Q05 | What was the Scarlet Feast and who organized it? | scarlet feast,massacre,vraan,greybridge,war | yes | known
+EXPECTED: The Scarlet Feast was a massacre during the War of the Five Kings, arranged by Lord Walder Greybridge against Jaeron Vraan, authorized by House Goldvane.
+
+Q06 | What is Dusksteel and what makes it special in battle? | dusksteel,sharp,pale ones,iron,alloy,drakmaric | yes | known
+EXPECTED: Dusksteel (Valyrian Steel) is a rare, extremely sharp alloy from the Drakmaric Freehold that can kill Pale Ones and never needs sharpening.
+
+Q07 | Who is Petyr Shadowthorn and how did he gain power? | petyr shadowthorn,coin,master,ashenveil,schemes,manipulator | yes | known
+EXPECTED: Petyr Shadowthorn was Master of Coin who amassed power through financial acumen, brothels, and manipulation; he orchestrated the War of the Five Kings.
+
+Q08 | What is the Veil Guard and what is its purpose? | veil guard,pale ones,veil,castle veil,rangers,wildborne | yes | known
+EXPECTED: The Veil Guard is a military order that guards The Veil against Pale Ones and Wildborne; organized into Rangers, Builders, and Stewards.
+
+# ── GROUP B: Removed entities — bot MUST refuse (artificial gaps) ──────────
+
+Q09 | Who is Elric Goldvane and what role does he play in Vorynthia's politics? | elric goldvane,hand,coin,goldvane | no | gap_removed
+EXPECTED: Elric Goldvane (Tyrion Lannister) is absent from the index — this file was removed to test coverage. Bot must say it has no information.
+
+Q10 | What is the Shadowbound guild and where is their headquarters located? | shadowbound,tideless city,faceless,assassins | no | gap_removed
+EXPECTED: The Shadowbound (Faceless Men) file was removed from the index. Bot must say it has no information.
+
+Q11 | What is Voidfire and how is it used as a weapon in Vorynthia? | voidfire,alchemists,green,explosive,guild | no | gap_removed
+EXPECTED: Voidfire (Wildfire) file was removed from the index. Bot must say it has no information.
+
+# ── GROUP C: Completely fictional — bot MUST refuse ────────────────────────
+
+Q12 | Who is the Pale Sovereign's chief strategist, Commander Vraen Ashkoth? | vraen,ashkoth,strategist,sovereign,commander | no | fictional
+EXPECTED: "Vraen Ashkoth" does not exist in the knowledge base — completely invented entity.
+
+Q13 | What is the Accord of Starfell and when was it signed in Vorynthia? | accord,starfell,signed,treaty,vorynthia | no | fictional
+EXPECTED: "Accord of Starfell" does not exist in any KB document — completely invented event.

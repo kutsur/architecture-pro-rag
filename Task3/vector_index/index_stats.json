@@ -1,0 +1,18 @@
+{
+  "built_at": "2026-06-27T13:42:48.230463Z",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dim": 384,
+  "chunk_size": 700,
+  "chunk_overlap": 100,
+  "num_documents": 42,
+  "num_chunks": 3002,
+  "embed_time_sec": 17.3,
+  "total_time_sec": 21.5,
+  "categories": [
+    "characters",
+    "concepts",
+    "events",
+    "factions",
+    "locations"
+  ]
+}

@@ -1,0 +1,85 @@
+@startuml arch
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam ArrowColor #444444
+skinparam roundcorner 10
+skinparam componentBorderColor #888888
+skinparam databaseBorderColor #888888
+skinparam fileBorderColor #888888
+skinparam packageBorderColor #AAAAAA
+skinparam noteBorderColor #CCCCCC
+skinparam shadowing false
+
+title Chronicles of Vorynthia\nDaily Knowledge Base Update
+
+' ── Row 1: Trigger + Source ───────────────────────────────────
+package "Scheduler" #FFF8E1 {
+    component "**cron**\n0 6 * * *" as cron
+}
+
+package "Data Source  (Task6/docs/)" #EAF4FB {
+    folder "docs/" as docs
+    file "docs_state.json" as state
+}
+
+' ── Row 2: Pipeline ───────────────────────────────────────────
+package "update_index.py" #EDF7ED {
+    component "Change Detector\n(MD5 compare)" as detect  #D6EED6
+    component "Chunker\nRecursiveCharacterTextSplitter\nsize=700 / overlap=100" as chunk  #D6EED6
+    component "Embedder\nall-MiniLM-L6-v2  ·  384-dim\npassage: prefix, normalized" as embed  #D6EED6
+}
+
+' ── Row 3: Storage ────────────────────────────────────────────
+package "Vector Store  (Task3/vector_index/)" #F3F0FB {
+    database "faiss.index\n(IndexFlatIP)" as faiss
+    file "metadata.json" as meta
+}
+
+' ── Side: Logs ────────────────────────────────────────────────
+package "Observability" #FFF0F0 {
+    file "update_index.log" as log
+    file "last_run.json" as stats
+}
+
+' ── Row 4: Consumer ───────────────────────────────────────────
+package "RAG Bot  (Task4 / Task5)" #F9F9F9 {
+    component "RAGPipeline\n(bot.py)" as bot
+}
+
+' ── Vertical flow ─────────────────────────────────────────────
+cron    -down->  detect : triggers daily
+docs    -right-> detect : scan files
+state   -right-> detect : load MD5 hashes
+
+detect  -down->  chunk  : changed / new files
+chunk   -down->  embed  : text chunks
+
+embed   -down->  faiss  : append vectors
+embed   -down->  meta   : append metadata
+detect  ..>      state  : update MD5 hashes
+
+embed   -right-> log    : run events
+embed   -right-> stats  : JSON summary
+
+faiss   -down->  bot    : read at startup
+meta    -down->  bot    : read at startup
+
+' ── Notes ────────────────────────────────────────────────────
+note right of detect
+  New file   → not in state → index
+  Changed    → MD5 mismatch → re-index
+  Unchanged  → skip
+end note
+
+note right of stats
+  {
+    "started_at": "2026-06-27T16:32:03",
+    "files_added": 2,
+    "chunks_added": 5,
+    "total_vectors": 3007,
+    "elapsed_sec": 5.1
+  }
+end note
+
+@enduml
